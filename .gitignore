@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Excel / datos fuente
+*.xlsx
+*.xls
+*.csv
+
+# Editores
+.vscode/
+*.swp

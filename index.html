@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Técnico — Indicadores Globales de Política Migratoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:            oklch(0.9702 0 0);
+    --surface:       oklch(100% 0 0);
+    --surface-2:     oklch(0.9524 0.0013 286.37);
+    --surface-3:     oklch(0.9373 0.0013 286.37);
+    --fg:            oklch(0.2103 0.0059 285.89);
+    --muted:         oklch(0.5517 0.0138 285.94);
+    --accent:        oklch(0.6204 0.195 253.83);
+    --accent-dk:     oklch(0.42 0.18 253.83);
+    --accent-lt:     oklch(0.84 0.08 253.83);
+    --accent-bg:     oklch(0.965 0.025 253.83);
+    --success:       oklch(0.7329 0.1935 150.81);
+    --success-bg:    oklch(0.96 0.045 150.81);
+    --warning:       oklch(0.7819 0.1585 72.33);
+    --warning-bg:    oklch(0.965 0.045 72.33);
+    --danger:        oklch(0.6532 0.2328 25.74);
+    --danger-bg:     oklch(0.965 0.04 25.74);
+    --border:        oklch(90% 0.004 286.32);
+    --purple:        oklch(0.62 0.18 300);
+    --purple-bg:     oklch(0.965 0.025 300);
+    --teal:          oklch(0.68 0.14 195);
+    --teal-bg:       oklch(0.965 0.03 195);
+
+    --shadow-sm:  0 1px 2px 0 rgba(0,0,0,0.05);
+    --shadow:     0 2px 4px 0 rgba(0,0,0,0.04), 0 1px 2px 0 rgba(0,0,0,0.06);
+    --shadow-md:  0 4px 8px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.06);
+
+    --radius:     0.5rem;
+    --radius-sm:  0.25rem;
+    --radius-md:  0.625rem;
+    --radius-lg:  0.875rem;
+    --radius-xl:  1.25rem;
+    --radius-pill:9999px;
+
+    --font:      'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--fg);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Portada ─── */
+  .portada {
+    background: linear-gradient(145deg,
+      oklch(0.22 0.04 262) 0%,
+      oklch(0.32 0.10 258) 45%,
+      oklch(0.46 0.17 252) 100%
+    );
+    color: white;
+    padding: 64px 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 80% at 90% -10%, oklch(0.62 0.19 253 / 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 110%, oklch(0.73 0.19 150 / 0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .portada .etiqueta {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 3.5px;
+    text-transform: uppercase; opacity: 0.6; margin-bottom: 14px;
+  }
+  .portada .aviso {
+    font-size: 12px; opacity: 0.75; margin-bottom: 8px; font-style: italic;
+  }
+  .portada h1 {
+    font-size: 33px; font-weight: 800; line-height: 1.2;
+    margin-bottom: 18px; letter-spacing: -0.5px;
+  }
+  .portada .subtitulo {
+    font-size: 16px; opacity: 0.80; max-width: 680px;
+    margin-bottom: 38px; line-height: 1.75;
+  }
+  .meta-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.20);
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px; font-weight: 500;
+  }
+
+  /* ─── Layout ─── */
+  .contenido { max-width: 1100px; margin: 0 auto; padding: 52px 40px; }
+
+  /* ─── Índice ─── */
+  .indice {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); padding: 28px 32px;
+    margin-bottom: 52px; box-shadow: var(--shadow);
+  }
+  .indice h2 {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 3px;
+    color: var(--muted); margin-bottom: 16px; font-weight: 600;
+  }
+  .indice ol {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4px 24px; list-style: none; counter-reset: idx;
+  }
+  .indice li { counter-increment: idx; }
+  .indice li a {
+    color: var(--accent); text-decoration: none; font-size: 13.5px;
+    font-weight: 500; display: flex; align-items: center; gap: 8px; padding: 4px 0;
+    transition: color 0.12s;
+  }
+  .indice li a::before {
+    content: counter(idx, decimal-leading-zero);
+    color: var(--muted); font-size: 11px; font-weight: 600;
+    min-width: 22px; flex-shrink: 0;
+  }
+  .indice li a:hover { color: var(--accent-dk); text-decoration: underline; }
+
+  /* ─── Secciones ─── */
+  section { margin-bottom: 64px; }
+  .seccion-titulo {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .num-seccion {
+    background: var(--accent); color: white;
+    width: 34px; height: 34px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+    box-shadow: 0 2px 8px oklch(0.6204 0.195 253.83 / 0.30);
+  }
+  .seccion-titulo h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+
+  /* ─── Stat cards ─── */
+  .resumen-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; margin-bottom: 32px;
+  }
+  .tarjeta-stat {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 20px 18px; text-align: center;
+    box-shadow: var(--shadow-sm); transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .tarjeta-stat:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .tarjeta-stat .numero {
+    font-size: 26px; font-weight: 800; color: var(--accent);
+    line-height: 1.1; letter-spacing: -0.5px;
+  }
+  .tarjeta-stat .etiqueta-stat { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-weight: 500; }
+  .tarjeta-stat.v-purple .numero { color: var(--purple); }
+  .tarjeta-stat.v-green .numero  { color: var(--success); }
+  .tarjeta-stat.v-warn .numero   { color: var(--warning); }
+
+  /* ─── Badges de categoría ─── */
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm);
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .b-gobernanza  { background: var(--accent-bg);  color: var(--accent-dk); }
+  .b-integracion { background: var(--success-bg); color: oklch(0.33 0.14 150.81); }
+  .b-ciudadania  { background: var(--purple-bg);  color: var(--purple); }
+  .b-entrada     { background: var(--warning-bg); color: oklch(0.43 0.12 72.33); }
+  .b-laboral     { background: var(--teal-bg);    color: var(--teal); }
+  .b-asilo       { background: var(--danger-bg);  color: var(--danger); }
+  .b-diaspora    { background: oklch(0.96 0.03 180); color: oklch(0.40 0.12 180); }
+  .b-electoral   { background: oklch(0.965 0.025 320); color: oklch(0.42 0.14 320); }
+  .b-social      { background: oklch(0.965 0.025 50); color: oklch(0.42 0.12 50); }
+
+  .b-online   { background: var(--success-bg); color: oklch(0.33 0.14 150.81); }
+  .b-maint    { background: var(--warning-bg); color: oklch(0.43 0.12 72.33); }
+  .b-nourl    { background: var(--surface-3);  color: var(--muted); }
+  .b-pago     { background: var(--danger-bg);  color: var(--danger); }
+
+  /* ─── Tabla de indicadores ─── */
+  .tabla-wrap {
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: var(--fg); color: rgba(255,255,255,0.85);
+    padding: 10px 14px; text-align: left;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px;
+    font-weight: 600;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: oklch(0.978 0.004 253.83); }
+  td { padding: 9px 12px; vertical-align: top; }
+  td.td-num {
+    font-family: var(--font-mono); font-size: 11.5px;
+    color: var(--muted); font-weight: 600; width: 36px;
+  }
+  td.td-nombre { font-weight: 600; font-size: 12.5px; max-width: 240px; }
+  td.td-kw { font-size: 11.5px; color: var(--muted); max-width: 180px; }
+  td.td-badges { white-space: nowrap; }
+  td.td-badges > * + * { margin-left: 4px; }
+  .link-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: var(--radius-sm);
+    background: var(--accent-bg); color: var(--accent);
+    text-decoration: none; font-size: 13px; transition: background 0.12s;
+  }
+  .link-icon:hover { background: var(--accent-lt); }
+  .link-none {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: var(--radius-sm);
+    background: var(--surface-3); color: var(--muted); font-size: 13px;
+  }
+
+  /* ─── Cards de categoría temática ─── */
+  .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cat-card-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .cat-icon { font-size: 20px; flex-shrink: 0; }
+  .cat-card h4 { font-size: 13px; font-weight: 700; letter-spacing: -0.2px; }
+  .cat-count { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .cat-list { list-style: none; }
+  .cat-list li { font-size: 12px; color: var(--muted); padding: 2px 0; }
+  .cat-list li::before { content: "›"; color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .cat-list li strong { color: var(--fg); font-weight: 600; }
+
+  /* ─── Callouts ─── */
+  .callout {
+    padding: 14px 18px; border-radius: var(--radius-md);
+    margin: 18px 0; display: flex; gap: 12px; align-items: flex-start;
+    border: 1px solid transparent;
+  }
+  .callout-azul    { background: var(--accent-bg);  border-color: oklch(0.87 0.06 253.83); }
+  .callout-naranja { background: var(--danger-bg);  border-color: oklch(0.88 0.06 25.74); }
+  .callout-verde   { background: var(--success-bg); border-color: oklch(0.88 0.07 150.81); }
+  .callout-amarillo{ background: var(--warning-bg); border-color: oklch(0.88 0.07 72.33); }
+  .callout-icono { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-texto p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+  .callout-texto strong { font-weight: 700; }
+
+  /* ─── Resumen detallado por indicador ─── */
+  .ind-detail {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); margin-bottom: 14px;
+    box-shadow: var(--shadow-sm); overflow: hidden;
+  }
+  .ind-detail-header {
+    padding: 12px 18px; display: flex; align-items: flex-start;
+    gap: 12px; border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .ind-detail-num {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    color: var(--accent); min-width: 28px; flex-shrink: 0; margin-top: 2px;
+  }
+  .ind-detail-title { font-size: 13.5px; font-weight: 700; flex: 1; }
+  .ind-detail-body { padding: 12px 18px; }
+  .ind-detail-body p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .ind-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+
+  /* ─── Footer ─── */
+  footer {
+    background: var(--fg); color: rgba(255,255,255,0.55);
+    text-align: center; padding: 36px 40px;
+    font-size: 12px; line-height: 1.9;
+  }
+  footer strong { color: rgba(255,255,255,0.88); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 800px) {
+    .portada { padding: 36px 24px; }
+    .portada h1 { font-size: 26px; }
+    .contenido { padding: 28px 18px; }
+    .resumen-grid { grid-template-columns: repeat(2, 1fr); }
+    .indice ol { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="etiqueta">Reporte Técnico · Revisión Sistemática de Indicadores</div>
+  <p class="aviso">Este sitio es propiedad de Byron Duhalde, construido en el marco de una investigación independiente con datos públicos sobre medición de política migratoria.</p>
+  <h1>Indicadores Globales de<br>Política Migratoria</h1>
+  <p class="subtitulo">Compilación y análisis de 67 índices e indicadores internacionales para la medición comparada de políticas migratorias, ciudadanía, integración y gobernanza.</p>
+  <div class="meta-chips">
+    <span class="chip">67 indicadores</span>
+    <span class="chip">3 investigadores</span>
+    <span class="chip">8 dimensiones temáticas</span>
+    <span class="chip">Cobertura global</span>
+    <span class="chip">Período: 1860–2024</span>
+    <span class="chip">Investigación independiente</span>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+  <!-- ÍNDICE -->
+  <div class="indice">
+    <h2>Contenidos</h2>
+    <ol>
+      <li><a href="#resumen">Resumen estadístico</a></li>
+      <li><a href="#tabla">Tabla completa de indicadores</a></li>
+      <li><a href="#tematica">Clasificación temática</a></li>
+      <li><a href="#limitaciones">Indicadores con limitaciones de acceso</a></li>
+      <li><a href="#fichas">Fichas descriptivas de indicadores</a></li>
+    </ol>
+  </div>
+
+  <!-- SECCIÓN 1: RESUMEN -->
+  <section id="resumen">
+    <div class="seccion-titulo">
+      <div class="num-seccion">1</div>
+      <h2>Resumen estadístico</h2>
+    </div>
+
+    <div class="resumen-grid">
+      <div class="tarjeta-stat">
+        <div class="numero">67</div>
+        <div class="etiqueta-stat">Indicadores y bases de datos</div>
+      </div>
+      <div class="tarjeta-stat v-purple">
+        <div class="numero">3</div>
+        <div class="etiqueta-stat">Investigadores responsables</div>
+      </div>
+      <div class="tarjeta-stat v-green">
+        <div class="numero">8</div>
+        <div class="etiqueta-stat">Dimensiones temáticas</div>
+      </div>
+      <div class="tarjeta-stat v-warn">
+        <div class="numero">~160</div>
+        <div class="etiqueta-stat">Años de cobertura histórica (1860–2024)</div>
+      </div>
+    </div>
+
+    <div class="callout callout-azul">
+      <div class="callout-icono">📋</div>
+      <div class="callout-texto">
+        <p><strong>Alcance de la compilación.</strong> Este repositorio cubre los principales índices e indicadores utilizados en la literatura comparada de política migratoria. Los indicadores abarcan dimensiones de gobernanza, integración, ciudadanía y naturalización, entrada y apertura, migración laboral, asilo y refugio, emigración y diáspora, y derechos político-electorales.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-amarillo">
+      <div class="callout-icono">⚠️</div>
+      <div class="callout-texto">
+        <p><strong>Estado de acceso.</strong> 7 indicadores presentan limitaciones de acceso: páginas en mantenimiento (UN Inquiry, World Population Policies, POS, Political Opportunity Structures, DWRAP), acceso de pago (Deterrence Index) o URL no disponible (Labour Migration Policy Index, Diaspora policies).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: TABLA COMPLETA -->
+  <section id="tabla">
+    <div class="seccion-titulo">
+      <div class="num-seccion">2</div>
+      <h2>Tabla completa de indicadores</h2>
+    </div>
+
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Indicador</th>
+            <th>Palabras clave</th>
+            <th>Temática</th>
+            <th>Estado</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-num">01</td>
+            <td class="td-nombre">DEMIG POLICY</td>
+            <td class="td-kw">flujos migratorios; políticas internacionales; visados</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.migrationinstitute.org/data/demig-data/demig-policy-1" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">02</td>
+            <td class="td-nombre">DEMIG VISA</td>
+            <td class="td-kw">requisitos de visado; movilidad internacional; política migratoria</td>
+            <td><span class="badge b-entrada">Entrada</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.migrationinstitute.org/data/demig-data/demig-visa-data" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">03</td>
+            <td class="td-nombre">Global Migration Barometer</td>
+            <td class="td-kw">atractivo y accesibilidad migratoria; política migratoria</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/unpd_cm14_200911_gmb.pdf" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">04</td>
+            <td class="td-nombre">IMPALA</td>
+            <td class="td-kw">políticas comparativas de inmigración; política de admisión</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://migrationresearch.com/item/international-migration-policy-and-law-analysis" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">05</td>
+            <td class="td-nombre">IMPIC</td>
+            <td class="td-kw">política; medición; agregación</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="http://www.impic-project.eu/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">06</td>
+            <td class="td-nombre">MGI (Migration Governance Index)</td>
+            <td class="td-kw">gobernanza migratoria; derechos; OIM</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://gmdac.iom.int/migration-governance-indicators" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">07</td>
+            <td class="td-nombre">UN Inquiry</td>
+            <td class="td-kw">—</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td><span class="link-none">—</span></td>
+          </tr>
+          <tr>
+            <td class="td-num">08</td>
+            <td class="td-nombre">MIPEX</td>
+            <td class="td-kw">políticas de integración; igualdad de trato; migración comparada</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="http://www.mipex.eu/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">09</td>
+            <td class="td-nombre">Ortega & Peri index</td>
+            <td class="td-kw">migración internacional; movimientos laborales; políticas de inmigración</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1093/migration/mns004" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">10</td>
+            <td class="td-nombre">Cerna's Index</td>
+            <td class="td-kw">inmigración altamente cualificada; economía política; mercado laboral</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1111/imig.12158" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">11</td>
+            <td class="td-nombre">The Openness Index</td>
+            <td class="td-kw">regímenes políticos; inmigración laboral; capitalismo</td>
+            <td><span class="badge b-entrada">Entrada</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1086/694000" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">12</td>
+            <td class="td-nombre">Migrant Right Index</td>
+            <td class="td-kw">derechos legales; trabajadores migrantes; programas de inmigración</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://migrationresearch.com/item/migrant-rights-index" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">13</td>
+            <td class="td-nombre">Deterrence Index</td>
+            <td class="td-kw">solicitantes de asilo; política de disuasión; medidas restrictivas</td>
+            <td><span class="badge b-asilo">Asilo</span></td>
+            <td><span class="badge b-pago">Acceso pago</span></td>
+            <td><a class="link-icon" href="https://migrationresearch.com/item/deterrence-index" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">14</td>
+            <td class="td-nombre">Asylum Policy Index</td>
+            <td class="td-kw">políticas restrictivas; solicitudes de asilo; violencia y terrorismo</td>
+            <td><span class="badge b-asilo">Asilo</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://migrationresearch.com/item/asylum-policy-index/474316" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">15</td>
+            <td class="td-nombre">Multiculturalism Policy Index</td>
+            <td class="td-kw">minorías nacionales; pueblos indígenas; inmigrantes</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.queensu.ca/mcp/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">16</td>
+            <td class="td-nombre">CIVIX — Civic Integration</td>
+            <td class="td-kw">integración cívica; ciudadanía; inmigración</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/13691831003764300" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">17</td>
+            <td class="td-nombre">Citizenship Policy Index (CPI)</td>
+            <td class="td-kw">ciudadanía; inmigración; movilización pública</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/13691831003763922" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">18</td>
+            <td class="td-nombre">Dumbrava's Citizenship Policy Index</td>
+            <td class="td-kw">políticas de ciudadanía; Europa del Este; regímenes de ciudadanía</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.ceeol.com/search/article-detail?id=230973" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">19</td>
+            <td class="td-nombre">Index on strictness of migration policy (frDB)</td>
+            <td class="td-kw">reformas de política migratoria; permisos de trabajo; residencia</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.frdb.org/en/dati/inventory-of-migration-policies-1990-2005/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">20</td>
+            <td class="td-nombre">Index of Citizenship Rights for Immigrants (ICRI)</td>
+            <td class="td-kw">integración; conflictos interculturales; derechos de inmigrantes</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.wzb.eu/en/research/migration-and-diversity/migration-integration-transnationalization" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">21</td>
+            <td class="td-nombre">Legal Obstacles to Integration (LOI)</td>
+            <td class="td-kw">integración jurídica; políticas de integración; derechos</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/1369183X.1997.9976590" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">22</td>
+            <td class="td-nombre">Lowell's Index — High-Skilled Workers</td>
+            <td class="td-kw">trabajadores cualificados; política migratoria laboral</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-maint">Info limitada</span></td>
+            <td><a class="link-icon" href="https://www.un.org/en/development/desa/population/events/pdf/expert/8/Lowell_pp.pdf" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">23</td>
+            <td class="td-nombre">Koning's Naturalization Policy Index</td>
+            <td class="td-kw">naturalización; cívico–étnico; ciudadanía</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/01419870.2011.556747" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">24</td>
+            <td class="td-nombre">Mayda's Index</td>
+            <td class="td-kw">flujos bilaterales; entrada/salida; cambios de política</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1007/s00148-009-0251-x" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">25</td>
+            <td class="td-nombre">Emigrant Policies Index (EMIX)</td>
+            <td class="td-kw">inclusión electoral; políticas migratorias; residentes no ciudadanos</td>
+            <td><span class="badge b-diaspora">Diáspora</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.giga-hamburg.de/en/publications/research-data/emigrant-policies-index" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">26</td>
+            <td class="td-nombre">Immigrant Inclusion Index (IMIX)</td>
+            <td class="td-kw">inclusión electoral; democracia; derechos de voto</td>
+            <td><span class="badge b-electoral">Electoral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.unilu.ch/en/faculties/faculty-of-humanities-and-social-sciences/institutes-departements-and-research-centres/department-of-political-science/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">27</td>
+            <td class="td-nombre">Klugman and Pereira</td>
+            <td class="td-kw">evaluación internacional de políticas migratorias; revisión comparada</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://mpra.ub.uni-muenchen.de/19231/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">28</td>
+            <td class="td-nombre">Timmer and Williamson Index</td>
+            <td class="td-kw">historia económica; siglo XIX; restricciones migratorias</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.2307/2808023" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">29</td>
+            <td class="td-nombre">ECN Index (Naturalisation Fees & Requirements)</td>
+            <td class="td-kw">costos de naturalización; barreras económicas; tasas</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/14782804.2018.1437025" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">30</td>
+            <td class="td-nombre">GLOBALCIT / CITLAW (Citizenship Laws)</td>
+            <td class="td-kw">leyes de ciudadanía; ius soli; adquisición de nacionalidad</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://cadmus.eui.eu/entities/publication/5fde74c2-b9f7-53aa-af0c-a4cab1c76149" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">31</td>
+            <td class="td-nombre">CITIMP (Citizenship Implementation) Indicators</td>
+            <td class="td-kw">implementación; burocracia; procedimientos de naturalización</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://cadmus.eui.eu/entities/publication/3ba05811-2508-5ff6-8a38-fb87bb820a36" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">32</td>
+            <td class="td-nombre">Migration Policy Index — Entry (MPIE)</td>
+            <td class="td-kw">estancia; residencia permanente; seguridad del estatus</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1016/j.worlddev.2017.02.026" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">33</td>
+            <td class="td-nombre">Migration Policy Index — Stay (MPIS)</td>
+            <td class="td-kw">desarrollo; apertura; flujos Sur-Norte</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1016/j.worlddev.2017.02.026" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">34</td>
+            <td class="td-nombre">Migration Policy Index — Integration (MPII)</td>
+            <td class="td-kw">análisis multidimensional; entrada/integración; OCDE</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1016/j.worlddev.2017.02.026" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">35</td>
+            <td class="td-nombre">Migration Policy Index — Overall (MPIC)</td>
+            <td class="td-kw">análisis multidimensional; entrada/integración; OCDE</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1016/j.worlddev.2017.02.026" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">36</td>
+            <td class="td-nombre">Commitment to Development Index (CDI) — Migración</td>
+            <td class="td-kw">desarrollo; apertura; flujos Sur-Norte</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.cgdev.org/cdi#/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">37</td>
+            <td class="td-nombre">Vikhrov's Visa Index</td>
+            <td class="td-kw">visados; restricciones de entrada; costos de movilidad</td>
+            <td><span class="badge b-entrada">Entrada</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1111/ecot.12115" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">38</td>
+            <td class="td-nombre">Peters's Low-Skill Immigration Indicators</td>
+            <td class="td-kw">baja cualificación; economía política; comercio</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.7910/DVN/XTSNW0" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">39</td>
+            <td class="td-nombre">Immigration/Citizenship Rights Index</td>
+            <td class="td-kw">derechos; multiculturalismo; igualdad</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1017/s0043887114000112" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">40</td>
+            <td class="td-nombre">Labour Migration Policy Index (LMPI)</td>
+            <td class="td-kw">migración laboral; mercado de trabajo; regulación</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-nourl">Sin URL</span></td>
+            <td><span class="link-none">—</span></td>
+          </tr>
+          <tr>
+            <td class="td-num">41</td>
+            <td class="td-nombre">Givens & Luedtke's Restrictiveness Index</td>
+            <td class="td-kw">política de control; partidismo; saliencia</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1057/palgrave.cep.6110051" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">42</td>
+            <td class="td-nombre">Immigration for Employment Index (IMMEX)</td>
+            <td class="td-kw">empleo; UE-27; trabajadores cualificados</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.migpolgroup.com/index.php/portfolio-item/immex/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">43</td>
+            <td class="td-nombre">Nationalist Immigration & Integration Policy (NIIP)</td>
+            <td class="td-kw">derecha radical; nativismo; cambio político</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/01402382.2012.665738" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">44</td>
+            <td class="td-nombre">Leblang Dual Citizenship Database</td>
+            <td class="td-kw">doble ciudadanía; diáspora; economía global</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1177/0010414015606736" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">45</td>
+            <td class="td-nombre">High-Skilled Migration Policy Indicators (HSM)</td>
+            <td class="td-kw">selectividad; eficacia política; flujos bilaterales</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://read.dukeupress.edu/demography/article-abstract/54/2/603/167699/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">46</td>
+            <td class="td-nombre">Statelessness Index</td>
+            <td class="td-kw">benchmarking; estándares internacionales; apatridia</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://index.statelessness.eu/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">47</td>
+            <td class="td-nombre">World Population Policies Database</td>
+            <td class="td-kw">—</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td><span class="link-none">—</span></td>
+          </tr>
+          <tr>
+            <td class="td-num">48</td>
+            <td class="td-nombre">Barrier to Naturalization Index (BNI)</td>
+            <td class="td-kw">barreras legales; leyes de naturalización; dinámico</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1017/CBO9780511779206" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">49</td>
+            <td class="td-nombre">MACIMIDE Global Expatriate Dual Citizenship Database</td>
+            <td class="td-kw">ciudadanía; nacionalidad; expatriados</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://academic.oup.com/migration/article/7/3/362/5488849?login=false" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">50</td>
+            <td class="td-nombre">Citizenship Regime Inclusiveness Index (CITRIX)</td>
+            <td class="td-kw">naturalización; doble ciudadanía; jus soli</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://migrationresearch.com/item/citizenship-regime-inclusiveness-index-citrix" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">51</td>
+            <td class="td-nombre">Shin's Indicators</td>
+            <td class="td-kw">recursos naturales; política migratoria; enfermedad holandesa</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1093/isq/sqz033" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">52</td>
+            <td class="td-nombre">PICMD — Dashboard de Coherencia Política</td>
+            <td class="td-kw">coherencia institucional; migración; desarrollo</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://share.google/56sSiNjkEMTuYls71" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">53</td>
+            <td class="td-nombre">National Integration Evaluation Mechanism (NIEM)</td>
+            <td class="td-kw">integración; refugiados; evaluación</td>
+            <td><span class="badge b-asilo">Asilo</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="http://www.forintegration.eu/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">54</td>
+            <td class="td-nombre">MiTSoPro — Transnational Social Protection</td>
+            <td class="td-kw">migración; protección social; exclusión</td>
+            <td><span class="badge b-social">Prot. Social</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="http://labos.ulg.ac.be/socialprotection/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">55</td>
+            <td class="td-nombre">IMISEM (Every Immigrant Is an Emigrant)</td>
+            <td class="td-kw">política migratoria; movilidad transnacional; inclusión/exclusión</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://www.giga-hamburg.de/en/project/every-immigrant-is-an-emigrant-how-migration-policies-shape-transnational-social-protection" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">56</td>
+            <td class="td-nombre">Immigration Policy Index (TEMPEST Project)</td>
+            <td class="td-kw">admisión; residencia/ciudadanía; integración</td>
+            <td><span class="badge b-gobernanza">Gobernanza</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="http://www.temperproject.eu/research-areas/impol-" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">57</td>
+            <td class="td-nombre">Diaspora Engagement Policies</td>
+            <td class="td-kw">estado de emigración; construcción de la nación; diáspora</td>
+            <td><span class="badge b-diaspora">Diáspora</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1016/j.polgeo.2008.10.004" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">58</td>
+            <td class="td-nombre">Diaspora Policies (Harvard Dataverse)</td>
+            <td class="td-kw">—</td>
+            <td><span class="badge b-diaspora">Diáspora</span></td>
+            <td><span class="badge b-maint">Pág. no encontrada</span></td>
+            <td><span class="link-none">—</span></td>
+          </tr>
+          <tr>
+            <td class="td-num">59</td>
+            <td class="td-nombre">Electoral Law Indicators</td>
+            <td class="td-kw">sistemas electorales; comparabilidad normativa; variables electorales</td>
+            <td><span class="badge b-electoral">Electoral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="http://globalcit.eu/electoral-law-indicators/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">60</td>
+            <td class="td-nombre">Political Opportunity Structures (POS)</td>
+            <td class="td-kw">—</td>
+            <td><span class="badge b-electoral">Electoral</span></td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td><span class="link-none">—</span></td>
+          </tr>
+          <tr>
+            <td class="td-num">61</td>
+            <td class="td-nombre">Immigrant Integration Governance (DIIG)</td>
+            <td class="td-kw">gobernanza horizontal; estructura ministerial; preferencias</td>
+            <td><span class="badge b-integracion">Integración</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1111/gove.12481" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">62</td>
+            <td class="td-nombre">Graeber's Citizenship Index</td>
+            <td class="td-kw">convergencia política; requisitos de desempeño; ciudadanía activa</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/14782804.2020.1724531" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">63</td>
+            <td class="td-nombre">Hansen and Clemens's Citizenship Index</td>
+            <td class="td-kw">restricción de políticas de ciudadanía; Europa; naturalización</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1057/s41295-018-0120-7" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">64</td>
+            <td class="td-nombre">Immigrant Rights</td>
+            <td class="td-kw">política interna; derechos laborales; acomodación política</td>
+            <td><span class="badge b-laboral">Migr. Laboral</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/03050629.2019.1525137" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">65</td>
+            <td class="td-nombre">Immigration Openness</td>
+            <td class="td-kw">dimensión externa; flujos laborales; apertura de frontera</td>
+            <td><span class="badge b-entrada">Entrada</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1080/03050629.2019.1525137" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">66</td>
+            <td class="td-nombre">DWRAP — Developing World Refugee & Asylum Policy</td>
+            <td class="td-kw">desplazamiento forzado; asilo; mundo en desarrollo</td>
+            <td><span class="badge b-asilo">Asilo</span></td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td><a class="link-icon" href="https://immigrationlab.org/working-paper-series/forced-displacement-asylum-policy/" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td class="td-num">67</td>
+            <td class="td-nombre">Sredanovic's Citizenship Indicators</td>
+            <td class="td-kw">naturalización; partidos políticos; ciudadanía</td>
+            <td><span class="badge b-ciudadania">Ciudadanía</span></td>
+            <td><span class="badge b-online">Online</span></td>
+            <td><a class="link-icon" href="https://doi.org/10.1177/0192512115584008" target="_blank">↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: CLASIFICACIÓN TEMÁTICA -->
+  <section id="tematica">
+    <div class="seccion-titulo">
+      <div class="num-seccion">3</div>
+      <h2>Clasificación temática</h2>
+    </div>
+
+    <div class="callout callout-azul" style="margin-bottom:24px;">
+      <div class="callout-icono">ℹ️</div>
+      <div class="callout-texto">
+        <p>Los 67 indicadores se distribuyen en <strong>8 dimensiones temáticas</strong>. La gobernanza y los flujos globales representan la categoría más grande (22 indicadores), seguida por ciudadanía y naturalización (14) y migración laboral (8).</p>
+      </div>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🌐</span>
+          <h4>Gobernanza y flujos globales</h4>
+          <span class="cat-count">22</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>DEMIG POLICY</strong> — flujos y restricciones</li>
+          <li><strong>IMPALA / IMPIC</strong> — políticas comparadas</li>
+          <li><strong>MGI</strong> — gobernanza OIM</li>
+          <li><strong>MIPEX</strong> — integración comparada</li>
+          <li><strong>Ortega & Peri</strong> — reformas históricas</li>
+          <li><strong>Migration Policy Index (MPIE/MPIS/MPII/MPIC)</strong></li>
+          <li><strong>CDI</strong> — compromiso con el desarrollo</li>
+          <li><strong>NIIP / Givens & Luedtke</strong> — restrictividad</li>
+          <li><strong>Mayda / Klugman & Pereira / Timmer & Williamson</strong></li>
+          <li><strong>frDB / IMISEM / PICMD</strong></li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🏛️</span>
+          <h4>Ciudadanía y naturalización</h4>
+          <span class="cat-count">14</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>CPI / Dumbrava's CPI</strong> — política de ciudadanía</li>
+          <li><strong>Koning's</strong> — cívico vs. étnico</li>
+          <li><strong>ECN Index</strong> — costos económicos</li>
+          <li><strong>GLOBALCIT / CITIMP</strong> — leyes e implementación</li>
+          <li><strong>Leblang / MACIMIDE</strong> — doble ciudadanía</li>
+          <li><strong>Statelessness Index</strong> — apatridia</li>
+          <li><strong>BNI / CITRIX</strong> — barreras e inclusividad</li>
+          <li><strong>Graeber's / Hansen & Clemens / Sredanovic</strong></li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🤝</span>
+          <h4>Integración de inmigrantes</h4>
+          <span class="cat-count">8</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>MIPEX</strong> — 8 dimensiones de integración</li>
+          <li><strong>Multiculturalism Policy Index</strong></li>
+          <li><strong>CIVIX</strong> — integración cívica</li>
+          <li><strong>ICRI</strong> — derechos de ciudadanía</li>
+          <li><strong>LOI</strong> — obstáculos jurídicos</li>
+          <li><strong>DIIG</strong> — gobernanza horizontal</li>
+          <li><strong>Imm./Citizenship Rights Index</strong></li>
+          <li><strong>Migrant Right Index</strong></li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">💼</span>
+          <h4>Migración laboral y cualificación</h4>
+          <span class="cat-count">8</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>Cerna's Index</strong> — alta cualificación</li>
+          <li><strong>Lowell's Index</strong> — alta cualificación</li>
+          <li><strong>HSM Policy Indicators</strong> — flujos bilaterales</li>
+          <li><strong>Peters's</strong> — baja cualificación</li>
+          <li><strong>LMPI / IMMEX</strong> — mercado laboral EU</li>
+          <li><strong>Shin's</strong> — recursos naturales y migración</li>
+          <li><strong>Immigrant Rights</strong> — derechos laborales</li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🚪</span>
+          <h4>Entrada y apertura migratoria</h4>
+          <span class="cat-count">5</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>DEMIG VISA</strong> — requisitos de visado</li>
+          <li><strong>Vikhrov's Visa Index</strong> — costos de movilidad</li>
+          <li><strong>The Openness Index</strong> — regímenes políticos</li>
+          <li><strong>Immigration Openness</strong> — dimensión externa</li>
+          <li><strong>frDB</strong> — strictness reformas EU15</li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">⛺</span>
+          <h4>Asilo y refugio</h4>
+          <span class="cat-count">4</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>Deterrence Index</strong> — disuasión solicitantes</li>
+          <li><strong>Asylum Policy Index</strong> — restricciones asilo</li>
+          <li><strong>NIEM</strong> — integración de refugiados (EU)</li>
+          <li><strong>DWRAP</strong> — mundo en desarrollo</li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">✈️</span>
+          <h4>Emigración y diáspora</h4>
+          <span class="cat-count">4</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>EMIX</strong> — políticas de emigración</li>
+          <li><strong>IMIX</strong> — inclusión electoral</li>
+          <li><strong>Diaspora Engagement Policies</strong></li>
+          <li><strong>Diaspora Policies</strong> (Harvard Dataverse)</li>
+        </ul>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🗳️</span>
+          <h4>Derechos político-electorales y otros</h4>
+          <span class="cat-count">4</span>
+        </div>
+        <ul class="cat-list">
+          <li><strong>Electoral Law Indicators</strong> — sistemas electorales</li>
+          <li><strong>POS</strong> — estructuras de oportunidad</li>
+          <li><strong>MiTSoPro</strong> — protección social transnacional</li>
+          <li><strong>PICMD</strong> — coherencia institucional</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: LIMITACIONES -->
+  <section id="limitaciones">
+    <div class="seccion-titulo">
+      <div class="num-seccion">5</div>
+      <h2>Indicadores con limitaciones de acceso</h2>
+    </div>
+
+    <div class="callout callout-naranja">
+      <div class="callout-icono">⚠️</div>
+      <div class="callout-texto">
+        <p><strong>7 indicadores presentan problemas de acceso.</strong> Se documentan a continuación con las observaciones registradas durante la revisión.</p>
+      </div>
+    </div>
+
+    <div class="tabla-wrap" style="margin-top:20px;">
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Indicador</th>
+            <th>Problema</th>
+            <th>Observación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-num">07</td>
+            <td class="td-nombre">UN Inquiry</td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">Página en mantenimiento. Sin URL alternativa disponible.</td>
+          </tr>
+          <tr>
+            <td class="td-num">13</td>
+            <td class="td-nombre">Deterrence Index</td>
+            <td><span class="badge b-pago">Acceso pago</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">URL original con acceso pago. Se usa enlace de Migration Research para contexto.</td>
+          </tr>
+          <tr>
+            <td class="td-num">22</td>
+            <td class="td-nombre">Lowell's Index</td>
+            <td><span class="badge b-maint">Info limitada</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">El enlace no entrega mayor información sobre el indicador.</td>
+          </tr>
+          <tr>
+            <td class="td-num">40</td>
+            <td class="td-nombre">LMPI</td>
+            <td><span class="badge b-nourl">Sin URL</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">Oxford Analytica — enlace no disponible públicamente.</td>
+          </tr>
+          <tr>
+            <td class="td-num">47</td>
+            <td class="td-nombre">World Population Policies DB</td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">Página en mantenimiento al momento de la revisión.</td>
+          </tr>
+          <tr>
+            <td class="td-num">58</td>
+            <td class="td-nombre">Diaspora Policies (Harvard)</td>
+            <td><span class="badge b-maint">Pág. no encontrada</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">El enlace en Harvard Dataverse no fue encontrado.</td>
+          </tr>
+          <tr>
+            <td class="td-num">60</td>
+            <td class="td-nombre">Political Opportunity Structures (POS)</td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">Página en mantenimiento al momento de la revisión.</td>
+          </tr>
+          <tr>
+            <td class="td-num">66</td>
+            <td class="td-nombre">DWRAP</td>
+            <td><span class="badge b-maint">Mantenimiento</span></td>
+            <td style="font-size:12.5px;color:var(--muted);">Página en mantenimiento. Se conserva URL de Immigration Lab.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: FICHAS DESCRIPTIVAS -->
+  <section id="fichas">
+    <div class="seccion-titulo">
+      <div class="num-seccion">6</div>
+      <h2>Fichas descriptivas de indicadores seleccionados</h2>
+    </div>
+
+    <div class="callout callout-verde">
+      <div class="callout-icono">📄</div>
+      <div class="callout-texto">
+        <p>Se presentan descripciones resumidas para los indicadores con mayor relevancia metodológica o uso frecuente en la literatura comparada.</p>
+      </div>
+    </div>
+
+    <!-- DEMIG POLICY -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">01</span>
+        <span class="ind-detail-title">DEMIG POLICY — Determinants of International Migration</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>DEMIG ha compilado bases de datos sobre flujos migratorios, políticas y visados para evaluar la eficacia de las políticas migratorias en orientar la migración y sus efectos en volumen, momento, dirección y composición. Responde a tres preguntas clave: naturaleza y evolución de la migración mundial (1950–2010), evolución de las políticas de inmigración y emigración, y el efecto de las políticas sobre los flujos migratorios internacionales.</p>
+        <div class="ind-meta">
+          <span class="badge b-gobernanza">Gobernanza</span>
+          <a href="https://www.migrationinstitute.org/data/demig-data/demig-policy-1" target="_blank" style="font-size:12px;color:var(--accent);">↗ migrationinstitute.org</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIPEX -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">08</span>
+        <span class="ind-detail-title">MIPEX — Migrant Integration Policy Index</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Herramienta única que mide las políticas para integrar a los migrantes en países de seis continentes, incluidos todos los Estados miembros de la UE, otros países europeos, EE.UU., Canadá, Australia, India, Japón, Corea del Sur y Turquía. Evalúa 8 dimensiones de política de integración a través de más de 180 indicadores de política, basados en el estándar de igualdad de trato. Cubre el período 2007–2020.</p>
+        <div class="ind-meta">
+          <span class="badge b-integracion">Integración</span>
+          <a href="http://www.mipex.eu/" target="_blank" style="font-size:12px;color:var(--accent);">↗ mipex.eu</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPIC -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">05</span>
+        <span class="ind-detail-title">IMPIC — Immigration Policies in Comparison</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Proporciona índices cuantitativos para medir las políticas de inmigración en la mayoría de los países de la OCDE durante el periodo 1980–2018. Utiliza cuatro dimensiones de política (laboral, familiar, humanitaria y estatus) con subdimensiones de acceso al territorio, condiciones de estancia, derechos reconocidos y posibilidades de asentamiento. Permite comparaciones longitudinales y transversales entre países.</p>
+        <div class="ind-meta">
+          <span class="badge b-gobernanza">Gobernanza</span>
+          <a href="http://www.impic-project.eu/" target="_blank" style="font-size:12px;color:var(--accent);">↗ impic-project.eu</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MGI -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">06</span>
+        <span class="ind-detail-title">MGI — Migration Governance Index (OIM)</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Desarrollado por la OIM en 2015 a partir del Marco de Gobernanza Migratoria (MiGOF). Evalúa en qué medida los marcos de políticas y gobernanza nacionales facilitan una migración bien gestionada. Cubre 6 dimensiones: derechos de los migrantes, abordaje de la migración en términos de cooperación al desarrollo, adhesión a estándares internacionales, enfoque de la migración como elemento transversal de políticas, mecanismos de migración laboral bien regulada, y respuesta a crisis.</p>
+        <div class="ind-meta">
+          <span class="badge b-gobernanza">Gobernanza</span>
+          <a href="https://gmdac.iom.int/migration-governance-indicators" target="_blank" style="font-size:12px;color:var(--accent);">↗ gmdac.iom.int</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBALCIT/CITLAW -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">30</span>
+        <span class="ind-detail-title">GLOBALCIT / CITLAW — Citizenship Laws</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Conjunto exhaustivo de indicadores que codifican las leyes de ciudadanía (modos de adquisición y pérdida) a nivel global, permitiendo comparaciones granulares de disposiciones legales específicas como ius soli, ius sanguinis, naturalización por residencia y pérdida de ciudadanía. Base de referencia fundamental en el estudio comparado de la ciudadanía.</p>
+        <div class="ind-meta">
+          <span class="badge b-ciudadania">Ciudadanía</span>
+          <a href="https://cadmus.eui.eu/entities/publication/5fde74c2-b9f7-53aa-af0c-a4cab1c76149" target="_blank" style="font-size:12px;color:var(--accent);">↗ cadmus.eui.eu</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMIX -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">25</span>
+        <span class="ind-detail-title">EMIX — Emigrant Policies Index</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Mide las políticas de los Estados de origen para mantener vínculos políticos, económicos y simbólicos con sus emigrantes (ciudadanos no residentes). Analiza cómo estas políticas varían entre los diferentes países de origen y examina qué factores explican estas variaciones. Especialmente útil para estudios de diáspora y vinculación transnacional.</p>
+        <div class="ind-meta">
+          <span class="badge b-diaspora">Diáspora</span>
+          <a href="https://www.giga-hamburg.de/en/publications/research-data/emigrant-policies-index" target="_blank" style="font-size:12px;color:var(--accent);">↗ giga-hamburg.de</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BNI -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">48</span>
+        <span class="ind-detail-title">BNI — Barrier to Naturalization Index</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Herramienta innovadora que captura el impacto total de las leyes y procesos de nacionalización. Rompe con enfoques estáticos al medir la estructura y los cambios en las leyes de nacionalidad, evaluando las exigencias sustantivas del proceso de naturalización desde la primera aplicación hasta la decisión final, incluyendo criterios de residencia, integración, económicos y discrecionalidad administrativa.</p>
+        <div class="ind-meta">
+          <span class="badge b-ciudadania">Ciudadanía</span>
+          <a href="https://doi.org/10.1017/CBO9780511779206" target="_blank" style="font-size:12px;color:var(--accent);">↗ doi.org</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- NIEM -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">53</span>
+        <span class="ind-detail-title">NIEM — National Integration Evaluation Mechanism</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Proyecto europeo de evaluación transnacional activo entre 2016 y 2022. Mide la calidad y eficacia de las políticas de integración de personas beneficiarias de protección internacional (refugiados y solicitantes de asilo) en varios países europeos. Evalúa el marco legal, las políticas y la implementación práctica en áreas como acceso al mercado laboral, educación, vivienda y servicios de salud.</p>
+        <div class="ind-meta">
+          <span class="badge b-asilo">Asilo</span>
+          <a href="http://www.forintegration.eu/" target="_blank" style="font-size:12px;color:var(--accent);">↗ forintegration.eu</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CITRIX -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">50</span>
+        <span class="ind-detail-title">CITRIX — Citizenship Regime Inclusiveness Index</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Índice comparativo que mide cuán inclusivos son los regímenes de ciudadanía en 23 países de la OCDE entre 1980 y 2014, evaluando la facilidad con que inmigrantes y sus hijos pueden acceder a la nacionalidad. Metodología basada en un enfoque multidimensional que combina reglas de naturalización para la primera generación y reglas de transmisión para los hijos.</p>
+        <div class="ind-meta">
+          <span class="badge b-ciudadania">Ciudadanía</span>
+          <a href="https://migrationresearch.com/item/citizenship-regime-inclusiveness-index-citrix" target="_blank" style="font-size:12px;color:var(--accent);">↗ migrationresearch.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multiculturalism Policy Index -->
+    <div class="ind-detail">
+      <div class="ind-detail-header">
+        <span class="ind-detail-num">15</span>
+        <span class="ind-detail-title">Multiculturalism Policy Index (MCP)</span>
+      </div>
+      <div class="ind-detail-body">
+        <p>Proyecto de investigación académica que monitorea la evolución de las políticas de multiculturalismo en 21 democracias occidentales. Rastrea por separado las políticas hacia minorías nacionales, pueblos indígenas e inmigrantes, permitiendo evaluar tendencias de expansión o retroceso del multiculturalismo en distintos contextos político-nacionales desde los años 1980.</p>
+        <div class="ind-meta">
+          <span class="badge b-integracion">Integración</span>
+          <a href="https://www.queensu.ca/mcp/" target="_blank" style="font-size:12px;color:var(--accent);">↗ queensu.ca/mcp</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- /contenido -->
+
+<footer>
+  <strong>Indicadores Globales de Política Migratoria</strong><br>
+67 indicadores · 8 dimensiones temáticas · Cobertura global (1860–2024)<br>
+  Investigación independiente · Los contenidos son de acceso público o referenciados desde fuentes académicas
+</footer>
+
+</body>
+</html>
